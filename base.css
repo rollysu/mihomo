@@ -1,0 +1,74 @@
+:root {
+  --bg-main: #13111c;
+  --bg-sidebar: #181524;
+  --bg-card: #201c31;
+  --bg-card-hover: #29243f;
+  --bg-badge: #2a2244;
+  --accent-primary: #a78bfa; 
+  --accent-primary-hover: #c4b5fd;
+  --accent-surface: rgba(167, 139, 250, 0.15); 
+  --accent-border: rgba(167, 139, 250, 0.3);
+  --text-main: #f3f0ff; 
+  --text-muted: #9b8fb8;
+  --icon-color: #8b7ca8;      
+  --icon-active: #ffffff;     
+  --border-color: #2e2845; 
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+.sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-icon {
+  color: var(--icon-color);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.sidebar-icon.active {
+  background-color: var(--accent-surface);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+}
+
+.proxy-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.proxy-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-border);
+}
+
+.badge {
+  background-color: var(--bg-badge);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+}
+
+.action-icon {
+  color: var(--text-muted);
+}
+
+.action-icon:hover {
+  color: var(--text-main);
+}
