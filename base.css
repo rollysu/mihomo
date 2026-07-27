@@ -1,74 +1,592 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --bg-main: #13111c;
-  --bg-sidebar: #181524;
-  --bg-card: #201c31;
-  --bg-card-hover: #29243f;
-  --bg-badge: #2a2244;
-  --accent-primary: #a78bfa; 
-  --accent-primary-hover: #c4b5fd;
-  --accent-surface: rgba(167, 139, 250, 0.15); 
-  --accent-border: rgba(167, 139, 250, 0.3);
-  --text-main: #f3f0ff; 
-  --text-muted: #9b8fb8;
-  --icon-color: #8b7ca8;      
-  --icon-active: #ffffff;     
-  --border-color: #2e2845; 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius: 0.625rem;
+  
+  /* Светлая тема — мягкие лавандовые и пастельно-фиолетовые тона */
+  --background: oklch(0.98 0.008 285);
+  --foreground: oklch(0.22 0.035 285);
+  --card: oklch(0.96 0.012 285);
+  --card-foreground: oklch(0.22 0.035 285);
+  --popover: oklch(0.99 0.005 285);
+  --popover-foreground: oklch(0.22 0.035 285);
+  --primary: oklch(0.60 0.18 290);
+  --primary-foreground: oklch(0.98 0.005 285);
+  --secondary: oklch(0.93 0.02 285);
+  --secondary-foreground: oklch(0.25 0.04 285);
+  --muted: oklch(0.94 0.015 285);
+  --muted-foreground: oklch(0.55 0.04 285);
+  
+  /* Элементы управления / Состояния */
+  --stroke-power-off: oklch(0.72 0.08 320);
+  --gradient-start-power-off: oklch(0.82 0.10 320);
+  --gradient-end-power-off: oklch(0.65 0.12 320);
+  --stroke-power-on: oklch(0.85 0.12 155);
+  --gradient-start-power-on: oklch(0.88 0.20 150);
+  --gradient-end-power-on: oklch(0.73 0.18 150);
+  
+  /* Активные и неактивные карточки профилей */
+  --profile-active: oklch(0.88 0.08 290 / 50%);
+  --stroke-profile-active: oklch(0.68 0.14 290);
+  --profile-inactive: oklch(0.96 0.012 285 / 50%);
+  --stroke-profile-inactive: oklch(0.88 0.02 285);
+  --stroke: oklch(0.90 0.02 285);
+  
+  --accent: oklch(0.92 0.025 285);
+  --accent-foreground: oklch(0.22 0.035 285);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.02 285);
+  --input: oklch(0.88 0.02 285);
+  --ring: oklch(0.65 0.15 290);
+  
+  /* Графики */
+  --chart-1: oklch(0.65 0.18 290);
+  --chart-2: oklch(0.60 0.12 185);
+  --chart-3: oklch(0.45 0.08 227);
+  --chart-4: oklch(0.75 0.16 310);
+  --chart-5: oklch(0.70 0.15 70);
+  
+  --success: oklch(0.68 0.17 150);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.78 0.16 70);
+  --warning-foreground: oklch(0.22 0.035 285);
+  
+  /* Сайдбар */
+  --sidebar: oklch(0.96 0.015 285);
+  --sidebar-foreground: oklch(0.22 0.035 285);
+  --sidebar-primary: oklch(0.60 0.18 290);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.92 0.025 285);
+  --sidebar-accent-foreground: oklch(0.22 0.035 285);
+  --sidebar-border: oklch(0.88 0.02 285);
+  --sidebar-ring: oklch(0.65 0.15 290);
 }
 
-
-body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  font-family: system-ui, -apple-system, sans-serif;
-  margin: 0;
+.dark {
+  /* Тёмная тема — глубокий тёмно-фиолетовый фон и мягкие сиреневые плашки */
+  --background: oklch(0.16 0.025 285);          /* Глубокий ночной фиолетовый */
+  --foreground: oklch(0.96 0.015 285);          /* Светло-лавандовый текст */
+  --card: oklch(0.22 0.035 285);                /* Карточки прокси/профилей */
+  --card-foreground: oklch(0.96 0.015 285);
+  --popover: oklch(0.20 0.030 285);
+  --popover-foreground: oklch(0.96 0.015 285);
+  --primary: oklch(0.75 0.14 290);              /* Основной мягкий лавандовый акцент */
+  --primary-foreground: oklch(0.16 0.025 285);
+  --secondary: oklch(0.26 0.040 285);
+  --secondary-foreground: oklch(0.96 0.015 285);
+  --muted: oklch(0.25 0.035 285);
+  --muted-foreground: oklch(0.68 0.030 285);
+  
+  /* Состояние тумблеров и переключателей */
+  --stroke-power-off: oklch(0.55 0.09 320);
+  --gradient-start-power-off: oklch(0.65 0.12 320);
+  --gradient-end-power-off: oklch(0.38 0.08 320);
+  --stroke-power-on: oklch(0.78 0.17 150);
+  --gradient-start-power-on: oklch(0.87 0.22 150);
+  --gradient-end-power-on: oklch(0.68 0.18 150);
+  
+  /* Выбранные профили и прокси */
+  --profile-active: oklch(0.65 0.15 290 / 40%);
+  --stroke-profile-active: oklch(0.72 0.14 290);
+  --profile-inactive: oklch(0.22 0.035 285 / 50%);
+  --stroke-profile-inactive: oklch(0.32 0.040 285);
+  --stroke: oklch(0.30 0.040 285);
+  
+  --accent: oklch(0.28 0.045 285);
+  --accent-foreground: oklch(0.96 0.015 285);
+  --destructive: oklch(0.65 0.20 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.30 0.040 285 / 40%);
+  --input: oklch(0.30 0.040 285 / 50%);
+  --ring: oklch(0.72 0.14 290);
+  
+  --success: oklch(0.68 0.17 150);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.76 0.18 70);
+  --warning-foreground: oklch(0.16 0.025 285);
+  
+  /* Графики */
+  --chart-1: oklch(0.72 0.16 290);
+  --chart-2: oklch(0.68 0.15 162);
+  --chart-3: oklch(0.76 0.18 70);
+  --chart-4: oklch(0.68 0.22 304);
+  --chart-5: oklch(0.68 0.20 16);
+  
+  /* Сайдбар в тёмной теме */
+  --sidebar: oklch(0.18 0.028 285);
+  --sidebar-foreground: oklch(0.96 0.015 285);
+  --sidebar-primary: oklch(0.75 0.14 290);
+  --sidebar-primary-foreground: oklch(0.16 0.025 285);
+  --sidebar-accent: oklch(0.25 0.040 285);
+  --sidebar-accent-foreground: oklch(0.96 0.015 285);
+  --sidebar-border: oklch(0.30 0.040 285 / 40%);
+  --sidebar-ring: oklch(0.72 0.14 290);
 }
 
-.sidebar {
-  background-color: var(--bg-sidebar);
-  border-right: 1px solid var(--border-color);
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-stroke-power-off: var(--stroke-power-off);
+  --color-gradient-start-power-off: var(--gradient-start-power-off);
+  --color-gradient-end-power-off: var(--gradient-end-power-off);
+  --color-stroke-power-on: var(--stroke-power-on);
+  --color-gradient-start-power-on: var(--gradient-start-power-on);
+  --color-gradient-end-power-on: var(--gradient-end-power-on);
+  --color-profile-active: var(--profile-active);
+  --color-stroke-profile-active: var(--stroke-profile-active);
+  --color-profile-inactive: var(--profile-inactive);
+  --color-stroke-profile-inactive: var(--stroke-profile-inactive);
+  --color-stroke: var(--stroke);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-.sidebar-icon {
-  color: var(--icon-color);
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
 
-.sidebar-icon.active {
-  background-color: var(--accent-surface);
-  color: var(--accent-primary);
-  border: 1px solid var(--accent-border);
+@font-face {
+  font-family: 'twemoji';
+  src: url('./twemoji.ttf');
 }
 
-.proxy-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+/* Стили поповера интро-тура Driver.js */
+.driver-popover {
+  background-color: var(--card) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 1rem !important;
+  color: var(--foreground) !important;
+  box-shadow:
+    0 14px 38px rgb(0 0 0 / 24%),
+    inset 0 1px 0 rgb(255 255 255 / 12%) !important;
+  min-width: 270px !important;
+  max-width: 340px !important;
 }
 
-.proxy-card:hover {
-  background-color: var(--bg-card-hover);
-  border-color: var(--accent-border);
+.driver-popover-title {
+  color: var(--foreground) !important;
+  line-height: 1.35 !important;
+  font-size: 1rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em;
+  padding-right: 26px;
 }
 
-.badge {
-  background-color: var(--bg-badge);
-  color: var(--accent-primary);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+.driver-popover-title[style*='block'] + .driver-popover-description {
+  margin-top: 8px !important;
 }
 
-.action-icon {
-  color: var(--text-muted);
+.driver-popover-description {
+  color: var(--muted-foreground) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
 }
 
-.action-icon:hover {
-  color: var(--text-main);
+.driver-popover a {
+  color: var(--foreground) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--stroke-power-on) !important;
+  text-underline-offset: 2px;
+}
+
+.driver-popover-close-btn {
+  display: none !important;
+}
+
+.driver-popover-progress-text {
+  color: var(--muted-foreground) !important;
+  font-size: 12px !important;
+}
+
+.driver-popover-footer {
+  margin-top: 14px !important;
+  gap: 12px !important;
+}
+
+.driver-popover-navigation-btns {
+  gap: 3px;
+}
+
+.driver-popover-navigation-btns button {
+  color: var(--foreground) !important;
+  text-shadow: none !important;
+  border: 1px solid var(--stroke) !important;
+  padding: 0 12px !important;
+  height: 32px !important;
+  border-radius: 0.75rem !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background-color: var(--card) !important;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+.driver-popover-navigation-btns button:hover,
+.driver-popover-navigation-btns button:focus-visible {
+  background-color: var(--accent) !important;
+  border-color: var(--stroke-profile-active) !important;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--stroke-profile-active) 42%, var(--card)) !important;
+}
+
+.driver-popover-prev-btn {
+  color: var(--foreground) !important;
+}
+
+.driver-popover-next-btn {
+  margin-left: 0 !important;
+  color: var(--foreground) !important;
+  border-color: var(--stroke-profile-active) !important;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--primary) 56%, transparent),
+      color-mix(in oklab, var(--accent) 56%, transparent)
+    ) !important;
+}
+
+.driver-popover-next-btn:hover,
+.driver-popover-next-btn:focus-visible {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--primary) 48%, var(--card)),
+    0 8px 20px color-mix(in oklab, var(--primary) 24%, var(--card)) !important;
+}
+
+.driver-popover-footer .driver-popover-btn-disabled {
+  opacity: 0.45 !important;
+}
+
+.driver-popover-skip-btn {
+  display: inline-block !important;
+  position: static !important;
+  color: var(--muted-foreground) !important;
+  background: transparent !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 6px !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+  margin-left: auto !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.driver-popover-skip-btn:hover,
+.driver-popover-skip-btn:focus-visible {
+  background-color: var(--accent) !important;
+  color: var(--foreground) !important;
+}
+
+.driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-top {
+  border-top-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-left {
+  border-left-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-right {
+  border-right-color: var(--card) !important;
+}
+
+.app-nodrag {
+  -webkit-app-region: none;
+}
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+/* Кнопки управления окном Electron / Tauri */
+.wc-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: default;
+  padding: 0;
+  outline: none;
+  background: transparent;
+}
+
+.wc-mac {
+  gap: 7px;
+  padding-right: 8px;
+}
+
+.wc-mac .wc-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: transparent;
+  transition: all 0.12s ease;
+}
+
+.wc-mac .wc-btn svg {
+  width: 6px;
+  height: 6px;
+}
+
+.wc-mac .wc-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac .wc-minimize {
+  background: #febc2e;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac .wc-maximize {
+  background: #28c840;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac.wc-blurred .wc-btn {
+  background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  box-shadow: none;
+}
+
+.wc-mac:hover .wc-close {
+  color: #4d0000;
+}
+
+.wc-mac:hover .wc-minimize {
+  color: #614a00;
+}
+
+.wc-mac:hover .wc-maximize {
+  color: #00590c;
+}
+
+.wc-mac .wc-btn:active {
+  filter: brightness(0.78);
+}
+
+.wc-win {
+  gap: 1px;
+  padding-left: 4px;
+}
+
+.wc-win .wc-btn {
+  width: 34px;
+  height: 26px;
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--muted-foreground);
+  transition: all 0.12s ease;
+}
+
+.wc-win .wc-btn svg {
+  width: 10px;
+  height: 10px;
+}
+
+.wc-win .wc-btn:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.wc-win .wc-close:hover {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.wc-win .wc-btn:active {
+  opacity: 0.6;
+}
+
+* {
+  user-select: none;
+}
+
+.select-text,
+.select-text * {
+  user-select: text;
+}
+
+*:focus {
+  outline: none;
+  outline-width: 0;
+  outline-color: transparent;
+}
+
+.flag-emoji {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif,
+    'Apple Color Emoji',
+    'twemoji';
+}
+
+/* Кастомные скроллбары с фиолетовым отливом */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* Light mode scrollbar */
+@media (prefers-color-scheme: light) {
+  *::-webkit-scrollbar-thumb {
+    background: oklch(0.75 0.04 285 / 50%);
+    border-radius: 5px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.08 290 / 70%);
+  }
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+  *::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.05 285 / 60%);
+    border-radius: 5px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.50 0.10 290 / 80%);
+  }
+}
+
+@keyframes update-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes update-banner-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.animate-update-banner-enter {
+  animation: update-banner-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-update-banner-exit {
+  animation: update-banner-exit 0.2s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-update-banner-enter,
+  .animate-update-banner-exit {
+    animation: none;
+  }
+}
+
+@keyframes proxy-row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-proxy-row-enter {
+  animation: proxy-row-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sticky-header-settle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-scrolled] [data-testid='virtuoso-top-item-list'] [data-slot='card']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--card);
+  pointer-events: none;
+  z-index: -1;
+  animation: sticky-header-settle 250ms ease-out forwards;
 }
